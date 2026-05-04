@@ -1,38 +1,78 @@
-import React, { useState } from 'react'
-import ProductList from './components/ProductList'
-import DarkModeToggle from './components/DarkModeToggle'
-import Cart from './components/Cart'
+import React, { useState } from 'react';
+import ProductList from './components/ProductList';
+import DarkModeToggle from './components/DarkModeToggle';
+import Cart from './components/Cart';
 
-const App = () => {
-  // TODO: Implement state for dark mode toggle
+function App() {
+  // 🌙 Dark mode state
+  const [darkMode, setDarkMode] = useState(false);
 
-  // TODO: Implement state for cart management
+  // 🛒 Cart state
+  const [cart, setCart] = useState([]);
 
-  // TODO: Implement state for category filtering
+  // 📂 Category state
+  const [category, setCategory] = useState('all');
+
+  // Toggle dark mode
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => !prev);
+  };
+
+  // ✅ Add to cart with quantity logic
+  const addToCart = (item) => {
+    setCart((prevCart) => {
+      const existing = prevCart.find((i) => i.id === item.id);
+
+      if (existing) {
+        return prevCart.map((i) =>
+          i.id === item.id
+            ? { ...i, quantity: (i.quantity || 1) + 1 }
+            : i
+        );
+      }
+
+      return [...prevCart, { ...item, quantity: 1 }];
+    });
+  };
+
+  // Handle category change
+  const handleCategoryChange = (e) => {
+    setCategory(e.target.value);
+  };
 
   return (
-    <div>
-      <h1>🛒 Shopping App</h1>
+    <div className={darkMode ? "dark" : "light"}>
+      <h1>🛒 Grocery Store</h1>
+
       <p>
-        Welcome! Your task is to implement filtering, cart management, and dark
-        mode.
+        Welcome! Shop what you need and add items to your cart.
       </p>
 
-      {/* TODO: Render DarkModeToggle and implement dark mode functionality */}
+      {/* Dark Mode Toggle */}
+      <DarkModeToggle
+        darkMode={darkMode}
+        toggleDarkMode={toggleDarkMode}
+      />
 
-      {/* TODO: Implement category filter dropdown */}
+      {/* Category Filter */}
       <label>Filter by Category: </label>
-      <select>
+      <select value={category} onChange={handleCategoryChange}>
         <option value="all">All</option>
-        <option value="Fruits">Fruits</option>
-        <option value="Dairy">Dairy</option>
+        <option value="fruits">Fruits</option>
+        <option value="dairy">Dairy</option>
+        <option value="vegetables">Vegetables</option>
       </select>
 
-      <ProductList />
+      {/* Product List */}
+      <ProductList
+        category={category}
+        addToCart={addToCart}
+      />
 
-      {/* TODO: Implement and render Cart component */}
+      {/* Cart */}
+      <Cart cart={cart} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
