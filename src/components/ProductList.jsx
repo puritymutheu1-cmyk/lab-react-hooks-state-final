@@ -1,30 +1,37 @@
-import React from 'react'
-import ProductCard from './ProductCard'
 
-// Sample product data (for display purposes only)
+import React from 'react';
+import ProductCard from './ProductCard';
+
 export const sampleProducts = [
-  { id: 1, name: 'Apple', price: '$1.00', category: 'Fruits', inStock: true },
-  { id: 2, name: "Bananas", price: "$0.50", category: "Fruits", inStock: true },
-  { id: 3, name: "Carrots", price: "$1.00", category: "Vegetables", inStock: false },
-  { id: 4, name: "Milk", price: "$2.50", category: "Dairy", inStock: false }
-]
+  { id: 1, name: 'Apple', price: '$1.00', category: 'fruits', inStock: true },
+  { id: 2, name: 'Bananas', price: '$0.50', category: 'fruits', inStock: true },
+  { id: 3, name: 'Carrots', price: '$1.00', category: 'vegetables', inStock: false },
+  { id: 4, name: 'Milk', price: '$2.50', category: 'dairy', inStock: true }
+];
 
 function ProductList({ category, addToCart }) {
-  // Filter products based on the selected category
-  const filteredProducts = category === 'all' 
-    ? sampleProducts
-    : sampleProducts.filter(item => item.category.toLowerCase() === category.toLowerCase());
+  const filteredProducts =
+    category === 'all'
+      ? sampleProducts
+      : sampleProducts.filter(p => p.category === category);
 
   return (
     <div>
       <h2>Available Products</h2>
 
-      {/* TODO: Filter sample data using selected category */}
-      {filteredProducts.map((item) => (
-        <ProductCard key={item.id} product={item} addToCart={addToCart} />
-      ))}
+      {filteredProducts.length === 0 ? (
+        <p>no products available</p>
+      ) : (
+        filteredProducts.map(item => (
+          <ProductCard
+            key={item.id}
+            product={item}
+            addToCart={addToCart}
+          />
+        ))
+      )}
     </div>
-  )
+  );
 }
 
-export default ProductList
+export default ProductList;

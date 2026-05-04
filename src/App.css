@@ -1,18 +1,145 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
+/* 🌍 Base font */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* 🌞 Light mode */
 .light {
-  background-color: #f9fff9;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #f7f7ff, #ffffff);
   color: #222;
 }
 
+/* 🌙 Dark mode */
 .dark {
-  background-color: #1a1a1a;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a002b, #0d0d0d);
   color: #fff;
 }
 
+/* 🛒 Title */
+h1 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #7b2cbf;
+  letter-spacing: 1px;
+}
+
+/* 🧺 Subtitle */
+p {
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* 🎛️ Controls */
+select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #7b2cbf;
+  outline: none;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+/* 🔘 Buttons */
 button {
-  background-color: green;
-  color: white;
+  padding: 10px 14px;
   border: none;
-  padding: 5px 10px;
-  margin-top: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7b2cbf, #9d4edd);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #9d4edd, #c77dff);
+}
+
+/* 🚫 Disabled button */
+button:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+/* 🧱 Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+/* 🧾 Product Card */
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: 0.3s ease;
+  border-top: 4px solid #9d4edd;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* 🌙 Dark mode cards */
+.dark .card {
+  background: #2a003f;
+  color: white;
+  border-top: 4px solid greenyellow;
+}
+
+/* 💰 Price styling */
+.price {
+  color: #7b2cbf;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+/* 🟢 Stock */
+.in {
+  color: greenyellow;
+  font-weight: bold;
+}
+
+/* 🔴 Out of stock */
+.out-text {
+  color: #ff4d6d;
+}
+
+/* 🧺 Cart box */
+.cart {
+  margin-top: 25px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(123, 44, 191, 0.1);
+  border: 2px solid #7b2cbf;
+}
+
+/* 🌙 Dark cart */
+.dark .cart {
+  background: rgba(173, 255, 47, 0.08);
+  border: 2px solid greenyellow;
+}
+.card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
 }
